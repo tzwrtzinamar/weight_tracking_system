@@ -1,0 +1,38 @@
+[project]
+name = "weight-tracking-system"
+version = "0.1.0"
+description = "Automated weight tracking system integrated with SQL Server"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pyinstaller>=6.18.0",
+    "pyodbc>=5.0.1",
+    "pyqt6>=6.10.2",
+    "pyserial>=3.5",
+    "python-dotenv>=1.0.0",
+    "pyusb>=1.3.1",
+    "pywin32>=311",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src", "config"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I"]
